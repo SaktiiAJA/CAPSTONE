@@ -1,2 +1,2 @@
 # CAPSTONE
-akulahhh sang prabuuu
+# akulahhh sang prabuuu
