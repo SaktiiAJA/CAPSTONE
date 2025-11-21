@@ -3,7 +3,6 @@ import { db } from "../firebase";
 import { doc, setDoc } from "firebase/firestore";
 import {
   collection,
-  addDoc,
   getDoc,
   getDocs,
   updateDoc,

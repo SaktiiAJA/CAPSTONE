@@ -43,7 +43,8 @@ export function calculateTotalPrice(components) {
   return sum;
 }
 
-export function addComputer({ name, date, components }) {
+/* ⬇⬇⬇ DITAMBAH FIELD DESCRIPTION */
+export function addComputer({ name, date, components, description }) {
   const totalPrice = calculateTotalPrice(components);
 
   const newPC = {
@@ -51,6 +52,7 @@ export function addComputer({ name, date, components }) {
     name,
     date,
     components,
+    description: description?.trim() || "",   // ⬅ TAMBAHAN
     totalPrice,
     createdAt: new Date().toISOString(),
     updatedAt: null,
@@ -61,7 +63,8 @@ export function addComputer({ name, date, components }) {
   return newPC;
 }
 
-export function updateComputer(id, { name, date, components }) {
+/* ⬇⬇⬇ DITAMBAH FIELD DESCRIPTION */
+export function updateComputer(id, { name, date, components, description }) {
   const index = computers.findIndex((pc) => pc.id === id);
   if (index === -1) return null;
 
@@ -73,6 +76,7 @@ export function updateComputer(id, { name, date, components }) {
     name,
     date,
     components,
+    description: description?.trim() || "",   // ⬅ TAMBAHAN
     totalPrice,
     updatedAt: new Date().toISOString(),
   };
@@ -115,7 +119,8 @@ export function searchComputers({ keyword = '', month = null, year = null }) {
   return all.filter((pc) => {
     if (lowerKeyword) {
       const nameMatch = (pc.name || '').toLowerCase().includes(lowerKeyword);
-      if (!nameMatch) return false;
+      const descriptionMatch = (pc.description || "").toLowerCase().includes(lowerKeyword);
+      if (!nameMatch && !descriptionMatch) return false;
     }
 
     if (year != null && year !== '') {
