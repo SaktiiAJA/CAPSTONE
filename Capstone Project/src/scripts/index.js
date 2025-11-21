@@ -1,6 +1,5 @@
 // src/scripts/index.js
 import '../style/style.css';
-
 import App from './route/route';
 
 let computers = loadComputersFromStorage();
