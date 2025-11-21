@@ -1,0 +1,23 @@
+{
+  "name": "pengadaan-barang-komputer",
+  "version": "1.0.0",
+  "description": "Aplikasi web pengadaan barang komputer (frontend only)",
+  "main": "index.js",
+  "scripts": {
+    "start-dev": "webpack serve --config webpack.dev.js",
+    "build": "webpack --config webpack.prod.js"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "css-loader": "^7.1.2",
+    "html-webpack-plugin": "^5.6.0",
+    "style-loader": "^4.0.0",
+    "webpack": "^5.96.0",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^5.1.0"
+  },
+  "dependencies": {
+    "firebase": "^12.6.0"
+  }
+}
