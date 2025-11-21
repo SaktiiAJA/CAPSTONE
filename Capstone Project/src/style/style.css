@@ -7,6 +7,7 @@
   box-sizing: border-box;
 }
 
+html,
 body {
   margin: 0;
   font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -75,7 +76,7 @@ body {
   cursor: pointer;
   font-size: 14px;
   text-align: left;
-  transition: all 0.2s ease;
+  transition: background var(--transition-normal), color var(--transition-fast), box-shadow var(--transition-normal), transform var(--transition-fast);
   font-weight: 500;
   border: 1px solid transparent;
 }
@@ -143,7 +144,7 @@ body {
 }
 
 .field label {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   color: #e5e5e5;
   letter-spacing: 0.3px;
@@ -174,6 +175,8 @@ body {
   box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
   background: #000000;
 }
+
+/* date group */
 
 .date-group {
   display: flex;
@@ -285,6 +288,10 @@ body {
   flex: 1 1 200px;
 }
 
+.toolbar input::placeholder {
+  color: var(--text-muted);
+}
+
 .toolbar input:focus,
 .toolbar select:focus {
   outline: none;
@@ -320,8 +327,8 @@ body {
   border: 1px solid #2a2a2a;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  transition: all 0.2s ease;
+  gap: 8px;
+  transition: border var(--transition-fast), box-shadow var(--transition-normal), transform var(--transition-fast), background var(--transition-fast);
 }
 
 .history-card:hover {
@@ -344,6 +351,7 @@ body {
   font-size: 16px;
   color: #ffffff;
   font-weight: 600;
+  color: var(--text-main);
 }
 
 .history-date {
@@ -376,7 +384,7 @@ body {
 }
 
 .history-card-footer {
-  margin-top: 6px;
+  margin-top: 4px;
   display: flex;
   justify-content: flex-end;
 }
@@ -410,7 +418,7 @@ body {
 
 /* Component list - Data Table Style */
 .component-list {
-  margin-top: 10px;
+  margin-top: 8px;
   display: flex;
   flex-direction: column;
   gap: 0;
@@ -465,7 +473,7 @@ body {
   display: none;
   justify-content: center;
   align-items: center;
-  padding: 16px;
+  padding: 18px;
   z-index: 50;
 }
 
@@ -553,11 +561,11 @@ body {
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(8px) scale(0.98);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 }
 
