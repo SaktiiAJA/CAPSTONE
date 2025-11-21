@@ -315,10 +315,14 @@ body {
 }
 
 .history-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 16px;
+  display: block;
 }
+
+.history-card {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
 
 .history-card {
   background: #141414;
