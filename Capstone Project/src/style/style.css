@@ -150,7 +150,8 @@ body {
 }
 
 .field input,
-.field select {
+.field select,
+.field textarea {
   padding: 11px 14px;
   border-radius: 8px;
   border: 1px solid #2a2a2a;
@@ -166,7 +167,8 @@ body {
 }
 
 .field input:focus,
-.field select:focus {
+.field select:focus,
+.field textarea:focus {
   outline: none;
   border-color: #8b5cf6;
   box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
@@ -679,6 +681,95 @@ body {
   background: rgba(239, 68, 68, 0.1);
   color: #ef4444;
   border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.btn-delete {
+  border-radius: 6px;
+  border: 1px solid #2a2a2a;
+  padding: 7px 16px;
+  font-size: 13px;
+  cursor: pointer;
+  background: #0d0d0d;
+  color: #e5e5e5;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.btn-delete:hover {
+  background: #1a1a1a;
+  border-color: #8b5cf6;
+  color: #ffffff;
+}
+
+.btn-copy-id {
+  border-radius: 6px;
+  border: 1px solid #2a2a2a;
+  padding: 7px 16px;
+  font-size: 13px;
+  cursor: pointer;
+  background: #0d0d0d;
+  color: #e5e5e5;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.btn-copy-id:hover {
+  background: #1a1a1a;
+  border-color: #8b5cf6;
+  color: #ffffff;
+}
+
+/* Info rows - Better spacing */
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 8px 0;
+  border-bottom: 1px solid #1a1a1a;
+  gap: 12px;
+}
+
+.info-row:last-of-type {
+  border-bottom: none;
+  padding-bottom: 12px;
+}
+
+.info-label {
+  font-weight: 600;
+  color: #8b5cf6;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  min-width: 100px;
+  flex-shrink: 0;
+}
+
+.info-value {
+  color: #e5e5e5;
+  font-size: 13px;
+  text-align: right;
+  word-break: break-word;
+}
+
+/* History card body adjustment */
+.history-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* History details spacing */
+.history-details {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #2a2a2a;
+}
+
+/* Action buttons in header */
+.hc-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 /* Responsif */

@@ -8,7 +8,7 @@ import {
   setupDateInputs,
 } from '../index';
 
-import { saveComputerToFirestore } from '../services/computerService'; // ⬅️ tambahan
+import { saveComputerToFirestore } from '../services/computerService';
 
 const HomePage = {
   async render() {
@@ -21,6 +21,11 @@ const HomePage = {
           <div class="field">
             <label for="computer-name">Nama Komputer</label>
             <input id="computer-name" type="text" placeholder="Contoh: PC Editing Kantor 01" required />
+          </div>
+
+          <div class="field">
+            <label for="computer-description">Deskripsi Singkat</label>
+            <textarea id="computer-description" placeholder="Deskripsi Singkat" rows="3"></textarea>
           </div>
 
           <div class="field">
@@ -84,6 +89,7 @@ const HomePage = {
     if (!form) return;
 
     const nameInput = document.getElementById('computer-name');
+    const descInput = document.getElementById('computer-description');
     const dayInput = document.getElementById('input-day');
     const monthInput = document.getElementById('input-month');
     const yearInput = document.getElementById('input-year');
@@ -117,10 +123,9 @@ const HomePage = {
       e.preventDefault();
 
       const name = nameInput.value.trim();
-      if (!name) {
-        alert('Nama komputer wajib diisi.');
-        return;
-      }
+      const description = descInput.value.trim();
+
+      if (!name) return alert('Nama komputer wajib diisi.');
 
       const date = {
         day: parseInt(dayInput.value, 10),
@@ -128,10 +133,8 @@ const HomePage = {
         year: parseInt(yearInput.value, 10),
       };
 
-      if (!date.day || !date.month || !date.year) {
-        alert('Tanggal, bulan, dan tahun wajib diisi.');
-        return;
-      }
+      if (!date.day || !date.month || !date.year)
+        return alert('Tanggal harus lengkap.');
 
       const components = getComponentsFromForm(componentFields);
 
@@ -141,25 +144,22 @@ const HomePage = {
         return !comp.name || comp.price <= 0;
       });
 
-      if (invalidRequired) {
-        alert('CPU, RAM, Storage, dan Motherboard wajib diisi lengkap (nama & harga > 0).');
-        return;
-      }
+      if (invalidRequired)
+        return alert('CPU, RAM, Storage, dan Motherboard wajib lengkap.');
 
-      // menghitung total dan menyimpan ke local (kode lama Anda)
-      const newPC = addComputer({ name, date, components });
+      // ⬇️ Data yang akan tersimpan ke Firebase
+      const newPC = addComputer({ name, description, date, components });
 
-      // 🔥 Simpan data ke Firebase Firestore
-      const success = await saveComputerToFirestore(newPC);
+      const result = await saveComputerToFirestore(newPC);
 
-      if (success) {
-        renderTotalPrice(totalPriceDisplay, newPC.totalPrice);
+      if (result?.success) {
         alert('Data komputer berhasil disimpan ke Firebase!');
         form.reset();
+        descInput.value = "";
         setupDateInputs(dayInput, monthInput, yearInput);
         renderTotalPrice(totalPriceDisplay, 0);
       } else {
-        alert('Gagal menyimpan ke Firebase. Silakan coba lagi.');
+        alert('Gagal menyimpan ke Firebase.');
       }
     });
   },
