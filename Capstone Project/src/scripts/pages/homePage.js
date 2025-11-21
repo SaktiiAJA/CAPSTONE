@@ -8,6 +8,8 @@ import {
   setupDateInputs,
 } from '../index';
 
+import { saveComputerToFirestore } from '../services/computerService'; // ⬅️ tambahan
+
 const HomePage = {
   async render() {
     return `
@@ -33,27 +35,23 @@ const HomePage = {
           <fieldset class="fieldset">
             <legend>Komponen Wajib</legend>
             <div class="components-grid">
-
               ${this.inputPriceField("cpu", "CPU")}
               ${this.inputPriceField("gpu", "GPU")}
               ${this.inputPriceField("ram", "RAM")}
               ${this.inputPriceField("storage", "Storage")}
               ${this.inputPriceField("motherboard", "Motherboard")}
-
             </div>
           </fieldset>
 
           <fieldset class="fieldset">
             <legend>Komponen Tambahan</legend>
             <div class="components-grid">
-
               ${this.inputPriceField("psu", "PSU")}
               ${this.inputPriceField("casing", "Casing")}
               ${this.inputPriceField("cooler", "Cooler")}
               ${this.inputPriceField("monitor", "Monitor")}
               ${this.inputPriceField("keyboard", "Keyboard")}
               ${this.inputPriceField("mouse", "Mouse")}
-
             </div>
           </fieldset>
 
@@ -68,9 +66,6 @@ const HomePage = {
     `;
   },
 
-  /**
-   * Generator reusable field untuk input komponen harga (dengan prefix Rp)
-   */
   inputPriceField(id, label) {
     return `
       <div class="field">
@@ -108,9 +103,8 @@ const HomePage = {
       mouse: { name: document.getElementById('mouse-name'), price: document.getElementById('mouse-price') },
     };
 
-    setupDateInputs(dayInput, monthInput, yearInput); // tahun nanti akan saya ubah di bawah
+    setupDateInputs(dayInput, monthInput, yearInput);
 
-    // Update total setiap user mengubah harga
     Object.values(componentFields).forEach((field) => {
       field.price.addEventListener('input', () => {
         const comps = getComponentsFromForm(componentFields);
@@ -119,7 +113,7 @@ const HomePage = {
       });
     });
 
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
 
       const name = nameInput.value.trim();
@@ -152,14 +146,21 @@ const HomePage = {
         return;
       }
 
+      // menghitung total dan menyimpan ke local (kode lama Anda)
       const newPC = addComputer({ name, date, components });
 
-      renderTotalPrice(totalPriceDisplay, newPC.totalPrice);
-      alert('Data komputer berhasil disimpan!');
+      // 🔥 Simpan data ke Firebase Firestore
+      const success = await saveComputerToFirestore(newPC);
 
-      form.reset();
-      setupDateInputs(dayInput, monthInput, yearInput);
-      renderTotalPrice(totalPriceDisplay, 0);
+      if (success) {
+        renderTotalPrice(totalPriceDisplay, newPC.totalPrice);
+        alert('Data komputer berhasil disimpan ke Firebase!');
+        form.reset();
+        setupDateInputs(dayInput, monthInput, yearInput);
+        renderTotalPrice(totalPriceDisplay, 0);
+      } else {
+        alert('Gagal menyimpan ke Firebase. Silakan coba lagi.');
+      }
     });
   },
 };
