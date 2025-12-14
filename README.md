@@ -35,15 +35,15 @@ Aplikasi ini adalah sistem informasi untuk membantu proses pengadaan laptop deng
 
 ---
 
-# Frontend setup
-cd frontend
-npm install
-npm start
+## Frontend setup
+- cd frontend
+- npm install
+- npm start
 
-# Backend setup
-cd backend
-npm install
-npm start
+## Backend setup
+- cd backend
+- npm install
+- npm start
 
 ---
 
