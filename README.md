@@ -31,7 +31,6 @@ Aplikasi ini adalah sistem informasi untuk membantu proses pengadaan laptop deng
 1. **Clone repository**
    ```bash
    git clone https://github.com/SaktiiAJA/CAPSTONE.git
-   cd CAPSTONE
 
 ---
 
