@@ -1,51 +1,114 @@
 # Procurement System — Estimasi Pengadaan Laptop
 
-Aplikasi ini adalah sistem informasi untuk membantu proses pengadaan laptop dengan estimasi harga berbasis komponen, data historis, dan nilai tukar (kurs). Dibangun untuk mempermudah dalam menyusun perencanaan pengadaan serta menyediakan informasi harga yang transparan.
+Aplikasi **Procurement System** adalah sistem informasi yang dirancang untuk membantu proses **pengadaan laptop** dengan estimasi harga yang akurat dan transparan. Estimasi harga dihitung berdasarkan **komponen perangkat**, **data historis**, serta **nilai tukar (kurs)**.
+
+Sistem ini ditujukan untuk mendukung proses perencanaan pengadaan agar lebih terstruktur, terukur, dan mudah diaudit.
 
 ---
 
-## 🔍 Fitur Utama
+## Fitur Utama
 
-- Autentikasi pengguna (Login Admin, dan User)
-- Dashboard statistik (produk, komponen, pengadaan, kurs)
-- Manajemen vendor
-- Manajemen produk laptop
-- Manajemen komponen
-- Estimasi harga otomatis
-- Riwayat pengadaan
-- Audit Trail/Log
+* Autentikasi pengguna (Admin & User)
+* Dashboard statistik
 
----
-
-## 🛠️ Teknologi yang Digunakan
-
-- Backend: Node.js, Express, Cors, Dotenv
-- Database: Firebase
-- Frontend: HTML, CSS, JS
-- API nilai tukar: kurs JISDOR per USD
+  * Produk
+  * Komponen
+  * Pengadaan
+  * Kurs
+* Manajemen vendor
+* Manajemen produk laptop
+* Manajemen komponen
+* Estimasi harga otomatis berbasis komponen
+* Riwayat pengadaan
+* Audit trail / log aktivitas
 
 ---
 
-## 📦 Instalasi & Konfigurasi
+## Teknologi yang Digunakan
 
-1. **Clone repository**
-   ```bash
-   git clone https://github.com/SaktiiAJA/CAPSTONE.git
-   cd CAPSTONE
+### Backend
+
+* Node.js
+* Express.js
+* CORS
+* Dotenv
+
+### Database
+
+* Firebase (Authentication & Firestore)
+
+### Frontend
+
+* HTML
+* CSS
+* JavaScript
+
+### External API
+
+* API Kurs JISDOR (USD)
 
 ---
 
-# Frontend setup
+## Instalasi & Konfigurasi
+
+### 1. Clone Repository
+
+```bash
+git clone https://github.com/SaktiiAJA/CAPSTONE.git
+cd CAPSTONE
+```
+
+---
+
+### 2. Setup Frontend
+
+```bash
 cd frontend
 npm install
 npm start
+```
 
-# Backend setup
-cd backend
-npm install
-npm start
+Frontend akan berjalan secara default di:
+
+```
+http://localhost:3000
+```
 
 ---
 
-# LIVE DEMO:
-🌐 [URL Demo]
+### 3. Setup Backend
+
+```bash
+cd backend
+npm install
+npm start
+```
+
+Backend akan berjalan secara default di:
+
+```
+http://localhost:5000
+```
+
+Pastikan file **.env** sudah dikonfigurasi dengan benar (Firebase config, port, dll).
+
+---
+
+## Live Demo
+
+🔗 **Demo URL:**
+
+```
+[URL Demo]
+```
+
+---
+
+## Catatan
+
+* Sistem menggunakan kurs JISDOR untuk estimasi harga berbasis USD.
+* Data historis digunakan sebagai referensi estimasi pengadaan.
+* Audit trail membantu pelacakan aktivitas pengguna untuk kebutuhan monitoring.
+
+---
+
