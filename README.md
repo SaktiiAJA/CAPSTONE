@@ -1,6 +1,6 @@
 # Procurement System — Estimasi Pengadaan Laptop
 
-Aplikasi **Procurement System** adalah sistem informasi yang dirancang untuk membantu proses **pengadaan laptop** dengan estimasi harga yang akurat dan transparan. Estimasi harga dihitung berdasarkan **komponen perangkat**, **data historis**, serta **nilai tukar (kurs)**.
+Aplikasi Procurement System adalah sistem informasi yang dirancang untuk membantu proses **pengadaan laptop** dengan estimasi harga yang akurat dan transparan. Estimasi harga dihitung berdasarkan komponen perangkat, data historis, serta nilai tukar (kurs).
 
 Sistem ini ditujukan untuk mendukung proses perencanaan pengadaan agar lebih terstruktur, terukur, dan mudah diaudit.
 
@@ -55,7 +55,6 @@ Sistem ini ditujukan untuk mendukung proses perencanaan pengadaan agar lebih ter
 
 ```bash
 git clone https://github.com/SaktiiAJA/CAPSTONE.git
-cd CAPSTONE
 ```
 
 ---
