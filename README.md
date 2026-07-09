@@ -91,15 +91,6 @@ http://localhost:5000
 
 Pastikan file **.env** sudah dikonfigurasi dengan benar (Firebase config, port, dll).
 
----
-
-## Live Demo
-
-🔗 **Demo URL:**
-
-```
-https://drive.google.com/file/d/1tne7wUzWfMJC0wrZJ2LWvFJ2XDBgJOB_/view?pli=1
-```
 
 ---
 
